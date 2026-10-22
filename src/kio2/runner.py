@@ -22,6 +22,9 @@ from pathlib import Path
 #: headroom. Exceeding it is reported rather than silently truncated.
 MAX_AUTO_TARGETS = 400
 
+#: The engine's name for a script's top-level code (its code object's ``co_name``).
+MODULE_TARGET = "<module>"
+
 
 def trace_dir() -> Path:
     """Where recordings are written: ``KIO2_TRACE_DIR``, else the system temp directory.
@@ -171,14 +174,23 @@ def run_trace(
     if output_path is None:
         output_path = str(trace_dir() / f"kio2_{uuid.uuid4().hex}.xml")
 
+    # A script that does not parse cannot run, and discovery would skip it
+    # silently and report "no functions found" instead. Name the real problem.
+    try:
+        ast.parse(script.read_text(encoding="utf-8", errors="replace"), filename=script.name)
+    except SyntaxError as exc:
+        raise RunnerError(
+            f"{script.name} is not valid Python: {exc.msg} (line {exc.lineno}). "
+            "Fix the syntax error and run it again."
+        ) from exc
+
     targets = list(functions or [])
     if not targets:
         targets, auto_notes = discover_functions(script, working_directory or script.parent)
         if not targets:
-            raise RunnerError(
-                f"no functions found to trace under {working_directory or script.parent}. "
-                "The engine needs at least one function target; pass 'functions' explicitly."
-            )
+            # A flat script with no `def` at all: trace its top-level code, which
+            # the engine records as the `<module>` frame.
+            targets = [MODULE_TARGET]
         if notes is not None:
             notes.extend(auto_notes)
 
