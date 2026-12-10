@@ -6,8 +6,8 @@ returns **ranked suspect statements** with runtime evidence.
 
 > **Dependency.** FocusTracer stays an independent tool, consumed here as a
 > library and not copied into this package. `pip install` of KIO2 installs it
-> from its public GitHub repository (see `pyproject.toml`). KIO2 needs version
-> 1.9 or later: it imports `core.slicer`, `core.reverse`, `core.explain`, the
+> from its public GitHub repository at the release tag `v1.10.0` (see
+> `pyproject.toml`). KIO2 needs version 1.9 or later: it imports `core.slicer`, `core.reverse`, `core.explain`, the
 > replay engine and `align.TraceSet` / `AlignedPair.seek`.
 
 Per D2.6, KIO2's scope is *localization*. It does **not** generate the fix — that

@@ -493,16 +493,18 @@ listed here so the requirement text and the delivery do not silently diverge.
 ## 9. Testing & CI
 
 ```bash
-pip install -e path/to/focustracer      # engine (needs >= 1.9 — see below)
-pip install -e ".[dev]"                 # KIO2 service + pytest
+pip install -e ".[dev]"                 # KIO2 service + pytest (installs FocusTracer v1.10.0)
+pip install -e path/to/focustracer      # optional: a local engine checkout, installed after KIO2
 ruff check .                            # lint (FR-KIO2-01 tooling)
 pytest -q                               # tests/
 ```
 
 > **Engine version matters.** KIO2 imports `focustracer.core.{slicer,reverse,explain}`
 > (FocusTracer 1.5–1.6), `core.replay` / `core.align` (1.8), and `align.TraceSet` +
-> `AlignedPair.seek/step/state_delta` (1.9). An older engine fails at import, so the
-> dependency is pinned `focustracer>=1.9`.
+> `AlignedPair.seek/step/state_delta` (1.9). An older engine fails at import. The
+> dependency is pinned to the release tag `v1.10.0` in `pyproject.toml`
+> (`git+https://github.com/BitnetTR/focustracer.git@v1.10.0`); a new engine
+> release is taken by moving the pin to its tag.
 
 | Test file | Covers |
 |---|---|
@@ -526,7 +528,7 @@ annotations, `TraceSet` matrix/medoid/outlier, address-insensitive value deltas)
 
 **CI** — [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `ruff check`
 and `pytest` on every push and PR (Python 3.11 + 3.12), installing FocusTracer
-from `git+https://github.com/BitnetTR/focustracer.git@master` first. This closes
+from `git+https://github.com/BitnetTR/focustracer.git@v1.10.0` first. This closes
 the FR-KIO2-01 clause *"provide minimal tooling to build and run locally **and in CI**"*.
 
 ---

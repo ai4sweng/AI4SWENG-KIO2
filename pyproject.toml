@@ -12,10 +12,12 @@ license = { text = "Proprietary" }
 authors = [{ name = "BitNet" }]
 
 dependencies = [
-    # FocusTracer, the trace/slicing engine (>= 1.9), is not on PyPI: it is
-    # installed from its public repository, so `pip install` of KIO2 needs no
-    # separate step. To work on the engine, `pip install -e` a local checkout.
-    "focustracer @ git+https://github.com/BitnetTR/focustracer.git@master",
+    # FocusTracer, the trace/slicing engine, is not on PyPI: it is installed
+    # from its public repository at a fixed release tag, so `pip install` of
+    # KIO2 needs no separate step and every install gets the same engine.
+    # KIO2 needs the 1.9 APIs or later; the tag is the tested release.
+    # To work on the engine, `pip install -e` a local checkout after KIO2.
+    "focustracer @ git+https://github.com/BitnetTR/focustracer.git@v1.10.0",
     "fastapi>=0.110.0",
     "uvicorn[standard]>=0.29.0",
     "pydantic>=2.0",
