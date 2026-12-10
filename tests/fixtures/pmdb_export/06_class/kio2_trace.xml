@@ -1,0 +1,356 @@
+<?xml version="1.0" ?>
+<trace schema_version="2.3">
+  <metadata>
+    <python_version>3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]</python_version>
+    <platform>win32</platform>
+    <start_time>2026-11-06T01:24:40.169575+03:00</start_time>
+    <end_time>2026-11-06T01:24:40.175033+03:00</end_time>
+    <schema_version>2.3</schema_version>
+    <statistics>
+      <total_events>28</total_events>
+      <total_duration>0.005458</total_duration>
+      <call_count>6</call_count>
+      <line_count>13</line_count>
+      <return_count>6</return_count>
+      <exception_count>3</exception_count>
+    </statistics>
+    <targets>
+      <target type="function" name="__init__"/>
+      <target type="function" name="deposit"/>
+      <target type="function" name="main"/>
+      <target type="function" name="transfer"/>
+      <target type="function" name="withdraw"/>
+    </targets>
+  </metadata>
+  <events>
+    <thread id="34196" name="MainThread">
+      <scope function="main" file="program.py" call_line="20" depth="0" start_time="1793917480.171587" end_time="1793917480.175033" duration="0.003447">
+        <event id="2" type="line" timestamp="1793917480.171587">
+          <thread_id>34196</thread_id>
+          <line>21</line>
+          <source><![CDATA[a = Account("ayse", 50)]]></source>
+        </event>
+        <scope function="__init__" file="program.py" call_line="2" depth="1" start_time="1793917480.171587" end_time="1793917480.173099" duration="0.001512">
+          <arguments>
+            <arg name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</arg>
+            <arg name="owner" type="str">'ayse'</arg>
+            <arg name="balance" type="int">50</arg>
+          </arguments>
+          <event id="4" type="line" timestamp="1793917480.171587">
+            <thread_id>34196</thread_id>
+            <line>3</line>
+            <source>self.owner = owner</source>
+            <delta>
+              <change name="self" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DCCD0>]]></new>
+              </change>
+              <change name="owner" action="added" type="str">
+                <new>'ayse'</new>
+              </change>
+              <change name="balance" action="added" type="int">
+                <new>50</new>
+              </change>
+            </delta>
+            <reads>
+              <read name="owner" type="str">'ayse'</read>
+              <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+            </reads>
+            <locals>
+              <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="owner" type="str">'ayse'</var>
+              <var name="balance" type="int">50</var>
+            </locals>
+          </event>
+          <event id="5" type="line" timestamp="1793917480.171587">
+            <thread_id>34196</thread_id>
+            <line>4</line>
+            <source>self.balance = balance</source>
+            <reads>
+              <read name="balance" type="int">50</read>
+              <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+            </reads>
+            <locals>
+              <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="owner" type="str">'ayse'</var>
+              <var name="balance" type="int">50</var>
+            </locals>
+          </event>
+          <return_value name="return" type="NoneType">None</return_value>
+        </scope>
+        <event id="7" type="line" timestamp="1793917480.173099">
+          <thread_id>34196</thread_id>
+          <line>22</line>
+          <source><![CDATA[b = Account("mehmet", 500)]]></source>
+          <delta>
+            <change name="a" action="added" type="Account">
+              <new><![CDATA[<__main__.Account object at 0x000001670A0DCCD0>]]></new>
+            </change>
+          </delta>
+          <locals>
+            <var name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+          </locals>
+        </event>
+        <scope function="__init__" file="program.py" call_line="2" depth="1" start_time="1793917480.173099" end_time="1793917480.173099" duration="0.000000">
+          <arguments>
+            <arg name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</arg>
+            <arg name="owner" type="str">'mehmet'</arg>
+            <arg name="balance" type="int">500</arg>
+          </arguments>
+          <event id="9" type="line" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>3</line>
+            <source>self.owner = owner</source>
+            <delta>
+              <change name="self" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DD3D0>]]></new>
+              </change>
+              <change name="owner" action="added" type="str">
+                <new>'mehmet'</new>
+              </change>
+              <change name="balance" action="added" type="int">
+                <new>500</new>
+              </change>
+            </delta>
+            <reads>
+              <read name="owner" type="str">'mehmet'</read>
+              <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</read>
+            </reads>
+            <locals>
+              <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+              <var name="owner" type="str">'mehmet'</var>
+              <var name="balance" type="int">500</var>
+            </locals>
+          </event>
+          <event id="10" type="line" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>4</line>
+            <source>self.balance = balance</source>
+            <reads>
+              <read name="balance" type="int">500</read>
+              <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</read>
+            </reads>
+            <locals>
+              <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+              <var name="owner" type="str">'mehmet'</var>
+              <var name="balance" type="int">500</var>
+            </locals>
+          </event>
+          <return_value name="return" type="NoneType">None</return_value>
+        </scope>
+        <event id="12" type="line" timestamp="1793917480.173099">
+          <thread_id>34196</thread_id>
+          <line>23</line>
+          <source>transfer(b, a, 100)</source>
+          <delta>
+            <change name="b" action="added" type="Account">
+              <new><![CDATA[<__main__.Account object at 0x000001670A0DD3D0>]]></new>
+            </change>
+          </delta>
+          <reads>
+            <read name="b" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</read>
+            <read name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+          </reads>
+          <locals>
+            <var name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+            <var name="b" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+          </locals>
+        </event>
+        <scope function="transfer" file="program.py" call_line="14" depth="1" start_time="1793917480.173099" end_time="1793917480.173099" duration="0.000000">
+          <arguments>
+            <arg name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</arg>
+            <arg name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</arg>
+            <arg name="amount" type="int">100</arg>
+          </arguments>
+          <event id="14" type="line" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>15</line>
+            <source><![CDATA[if dst.balance >= amount:]]></source>
+            <delta>
+              <change name="src" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DD3D0>]]></new>
+              </change>
+              <change name="dst" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DCCD0>]]></new>
+              </change>
+              <change name="amount" action="added" type="int">
+                <new>100</new>
+              </change>
+            </delta>
+            <reads>
+              <read name="amount" type="int">100</read>
+              <read name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+            </reads>
+            <locals>
+              <var name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+              <var name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="amount" type="int">100</var>
+            </locals>
+          </event>
+          <return_value name="return" type="NoneType">None</return_value>
+        </scope>
+        <event id="16" type="line" timestamp="1793917480.173099">
+          <thread_id>34196</thread_id>
+          <line>24</line>
+          <source>transfer(a, b, 200)</source>
+          <reads>
+            <read name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+            <read name="b" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</read>
+          </reads>
+          <locals>
+            <var name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+            <var name="b" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+          </locals>
+        </event>
+        <scope function="transfer" file="program.py" call_line="14" depth="1" start_time="1793917480.173099" end_time="1793917480.174640" duration="0.001542">
+          <arguments>
+            <arg name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</arg>
+            <arg name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</arg>
+            <arg name="amount" type="int">200</arg>
+          </arguments>
+          <event id="18" type="line" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>15</line>
+            <source><![CDATA[if dst.balance >= amount:]]></source>
+            <delta>
+              <change name="src" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DCCD0>]]></new>
+              </change>
+              <change name="dst" action="added" type="Account">
+                <new><![CDATA[<__main__.Account object at 0x000001670A0DD3D0>]]></new>
+              </change>
+              <change name="amount" action="added" type="int">
+                <new>200</new>
+              </change>
+            </delta>
+            <reads>
+              <read name="amount" type="int">200</read>
+              <read name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</read>
+            </reads>
+            <locals>
+              <var name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+              <var name="amount" type="int">200</var>
+            </locals>
+          </event>
+          <event id="19" type="line" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>16</line>
+            <source>src.withdraw(amount)</source>
+            <reads>
+              <read name="amount" type="int">200</read>
+              <read name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+            </reads>
+            <locals>
+              <var name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+              <var name="amount" type="int">200</var>
+            </locals>
+          </event>
+          <scope function="withdraw" file="program.py" call_line="6" depth="2" start_time="1793917480.173099" end_time="1793917480.173099" duration="0.000000">
+            <arguments>
+              <arg name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</arg>
+              <arg name="amount" type="int">200</arg>
+            </arguments>
+            <event id="21" type="line" timestamp="1793917480.173099">
+              <thread_id>34196</thread_id>
+              <line>7</line>
+              <source>self.balance -= amount</source>
+              <delta>
+                <change name="self" action="added" type="Account">
+                  <new><![CDATA[<__main__.Account object at 0x000001670A0DCCD0>]]></new>
+                </change>
+                <change name="amount" action="added" type="int">
+                  <new>200</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="amount" type="int">200</read>
+                <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+              </reads>
+              <locals>
+                <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+                <var name="amount" type="int">200</var>
+              </locals>
+            </event>
+            <event id="22" type="line" timestamp="1793917480.173099">
+              <thread_id>34196</thread_id>
+              <line>8</line>
+              <source><![CDATA[assert self.balance >= 0, f"{self.owner} went negative: {self.balance}"]]></source>
+              <reads>
+                <read name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</read>
+              </reads>
+              <locals>
+                <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+                <var name="amount" type="int">200</var>
+              </locals>
+            </event>
+            <exception>
+              <type>AssertionError</type>
+              <value>ayse went negative: -150</value>
+              <traceback>  File &quot;program.py&quot;, line 8, in withdraw
+    assert self.balance &gt;= 0, f&quot;{self.owner} went negative: {self.balance}&quot;
+           ^^^^^^^^^^^^^^^^^
+</traceback>
+            </exception>
+          </scope>
+          <event id="24" type="return" timestamp="1793917480.173099">
+            <thread_id>34196</thread_id>
+            <line>8</line>
+            <source><![CDATA[assert self.balance >= 0, f"{self.owner} went negative: {self.balance}"]]></source>
+            <locals>
+              <var name="self" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+              <var name="amount" type="int">200</var>
+            </locals>
+            <return_value name="return" type="NoneType">None</return_value>
+          </event>
+          <exception>
+            <type>AssertionError</type>
+            <value>ayse went negative: -150</value>
+            <traceback>  File &quot;program.py&quot;, line 16, in transfer
+    src.withdraw(amount)
+  File &quot;program.py&quot;, line 8, in withdraw
+    assert self.balance &gt;= 0, f&quot;{self.owner} went negative: {self.balance}&quot;
+           ^^^^^^^^^^^^^^^^^
+</traceback>
+          </exception>
+        </scope>
+        <event id="26" type="return" timestamp="1793917480.175033">
+          <thread_id>34196</thread_id>
+          <line>16</line>
+          <source>src.withdraw(amount)</source>
+          <locals>
+            <var name="src" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+            <var name="dst" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+            <var name="amount" type="int">200</var>
+          </locals>
+          <return_value name="return" type="NoneType">None</return_value>
+        </event>
+        <exception>
+          <type>AssertionError</type>
+          <value>ayse went negative: -150</value>
+          <traceback>  File &quot;program.py&quot;, line 24, in main
+    transfer(a, b, 200)
+  File &quot;program.py&quot;, line 16, in transfer
+    src.withdraw(amount)
+  File &quot;program.py&quot;, line 8, in withdraw
+    assert self.balance &gt;= 0, f&quot;{self.owner} went negative: {self.balance}&quot;
+           ^^^^^^^^^^^^^^^^^
+</traceback>
+        </exception>
+      </scope>
+      <event id="28" type="return" timestamp="1793917480.175033" depth="0">
+        <thread_id>34196</thread_id>
+        <file>program.py</file>
+        <function>main</function>
+        <line>24</line>
+        <source>transfer(a, b, 200)</source>
+        <caller>main</caller>
+        <locals>
+          <var name="a" type="Account">&lt;__main__.Account object at 0x000001670A0DCCD0&gt;</var>
+          <var name="b" type="Account">&lt;__main__.Account object at 0x000001670A0DD3D0&gt;</var>
+        </locals>
+        <return_value name="return" type="NoneType">None</return_value>
+      </event>
+    </thread>
+  </events>
+</trace>

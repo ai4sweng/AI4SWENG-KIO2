@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmdb:trace xmlns:pmdb="https://hevs.ch/pmdb" id="12701DDE-40D5-4B55-83EB-A5A1D6E2E0BA">
+  <pmdb:observations>
+    <pmdb:call location="&lt;root&gt;:0">
+      <pmdb:function>root</pmdb:function>
+      <pmdb:arguments/>
+      <pmdb:observations>
+        <pmdb:call location="program.py:7">
+          <pmdb:function>__script__</pmdb:function>
+          <pmdb:arguments/>
+        </pmdb:call>
+        <pmdb:snap location="program.py:6" label="__script__.$exception">
+          <pmdb:value>
+            <pmdb:table>
+              <pmdb:value label="message">
+                <pmdb:string>division by zero</pmdb:string>
+              </pmdb:value>
+              <pmdb:value label="type">
+                <pmdb:string>ZeroDivisionError</pmdb:string>
+              </pmdb:value>
+            </pmdb:table>
+          </pmdb:value>
+        </pmdb:snap>
+      </pmdb:observations>
+    </pmdb:call>
+  </pmdb:observations>
+</pmdb:trace>

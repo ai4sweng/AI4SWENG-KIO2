@@ -31,6 +31,7 @@ Layers (each importable on its own):
 - `localizer.py` — trace → slice → ranked suspects (FR-KIO2-07, FR-KIO2-05 in part)
 - `replayer.py` — post-mortem navigation over a recorded trace (FR-KIO2-02)
 - `comparator.py` — align traces / curate a trace set (FR-KIO2-03)
+- `pmdb_export.py` — convert a trace to pmdb's XML trace format (pmdb PR #7, 0b8b71c); CLI `python -m kio2.pmdb_export trace.xml -o out.xml`
 - `observability.py` — optional OpenTelemetry spans/metrics (no-op if OTel absent)
 - `service.py` — HTTP routes + `make_app` (platform shell or standalone FastAPI)
 - `kio1_protocol.py` — adapter for KIO1 messages: capabilities, trace references

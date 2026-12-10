@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmdb:trace xmlns:pmdb="https://hevs.ch/pmdb" id="892AF4EB-7F59-42C4-8061-0A6BCC10969E">
+  <pmdb:observations>
+    <pmdb:call location="&lt;root&gt;:0">
+      <pmdb:function>root</pmdb:function>
+      <pmdb:arguments/>
+      <pmdb:observations>
+        <pmdb:call location="program.py:29">
+          <pmdb:function>main</pmdb:function>
+          <pmdb:arguments/>
+          <pmdb:observations>
+            <pmdb:call location="program.py:21">
+              <pmdb:function>Account.__init__</pmdb:function>
+              <pmdb:arguments>
+                <pmdb:value>
+                  <pmdb:object>gASVGwAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlC4=</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:string>ayse</pmdb:string>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:integer>50</pmdb:integer>
+                </pmdb:value>
+              </pmdb:arguments>
+            </pmdb:call>
+            <pmdb:snap location="program.py:4" label="Account.__init__.$result">
+              <pmdb:value>
+                <pmdb:none/>
+              </pmdb:value>
+            </pmdb:snap>
+            <pmdb:call location="program.py:22">
+              <pmdb:function>Account.__init__</pmdb:function>
+              <pmdb:arguments>
+                <pmdb:value>
+                  <pmdb:object>gASVGwAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlC4=</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:string>mehmet</pmdb:string>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:integer>500</pmdb:integer>
+                </pmdb:value>
+              </pmdb:arguments>
+            </pmdb:call>
+            <pmdb:snap location="program.py:4" label="Account.__init__.$result">
+              <pmdb:value>
+                <pmdb:none/>
+              </pmdb:value>
+            </pmdb:snap>
+            <pmdb:call location="program.py:23">
+              <pmdb:function>transfer</pmdb:function>
+              <pmdb:arguments>
+                <pmdb:value>
+                  <pmdb:object>gASVPgAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlH2UKIwFb3duZXKUjAZtZWhtZXSUjAdiYWxhbmNllE30AXViLg==</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:object>gASVOwAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlH2UKIwFb3duZXKUjARheXNllIwHYmFsYW5jZZRLMnViLg==</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:integer>100</pmdb:integer>
+                </pmdb:value>
+              </pmdb:arguments>
+            </pmdb:call>
+            <pmdb:snap location="program.py:15" label="transfer.$result">
+              <pmdb:value>
+                <pmdb:none/>
+              </pmdb:value>
+            </pmdb:snap>
+            <pmdb:call location="program.py:24">
+              <pmdb:function>transfer</pmdb:function>
+              <pmdb:arguments>
+                <pmdb:value>
+                  <pmdb:object>gASVOwAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlH2UKIwFb3duZXKUjARheXNllIwHYmFsYW5jZZRLMnViLg==</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:object>gASVPgAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlH2UKIwFb3duZXKUjAZtZWhtZXSUjAdiYWxhbmNllE30AXViLg==</pmdb:object>
+                </pmdb:value>
+                <pmdb:value>
+                  <pmdb:integer>200</pmdb:integer>
+                </pmdb:value>
+              </pmdb:arguments>
+              <pmdb:observations>
+                <pmdb:call location="program.py:16">
+                  <pmdb:function>Account.withdraw</pmdb:function>
+                  <pmdb:arguments>
+                    <pmdb:value>
+                      <pmdb:object>gASVOwAAAAAAAACMCF9fbWFpbl9flIwHQWNjb3VudJSTlCmBlH2UKIwFb3duZXKUjARheXNllIwHYmFsYW5jZZRLMnViLg==</pmdb:object>
+                    </pmdb:value>
+                    <pmdb:value>
+                      <pmdb:integer>200</pmdb:integer>
+                    </pmdb:value>
+                  </pmdb:arguments>
+                </pmdb:call>
+                <pmdb:snap location="program.py:8" label="Account.withdraw.$exception">
+                  <pmdb:value>
+                    <pmdb:table>
+                      <pmdb:value label="message">
+                        <pmdb:string>ayse went negative: -150</pmdb:string>
+                      </pmdb:value>
+                      <pmdb:value label="type">
+                        <pmdb:string>AssertionError</pmdb:string>
+                      </pmdb:value>
+                    </pmdb:table>
+                  </pmdb:value>
+                </pmdb:snap>
+              </pmdb:observations>
+            </pmdb:call>
+            <pmdb:snap location="program.py:16" label="transfer.$exception">
+              <pmdb:value>
+                <pmdb:table>
+                  <pmdb:value label="message">
+                    <pmdb:string>ayse went negative: -150</pmdb:string>
+                  </pmdb:value>
+                  <pmdb:value label="type">
+                    <pmdb:string>AssertionError</pmdb:string>
+                  </pmdb:value>
+                </pmdb:table>
+              </pmdb:value>
+            </pmdb:snap>
+          </pmdb:observations>
+        </pmdb:call>
+        <pmdb:snap location="program.py:24" label="main.$exception">
+          <pmdb:value>
+            <pmdb:table>
+              <pmdb:value label="message">
+                <pmdb:string>ayse went negative: -150</pmdb:string>
+              </pmdb:value>
+              <pmdb:value label="type">
+                <pmdb:string>AssertionError</pmdb:string>
+              </pmdb:value>
+            </pmdb:table>
+          </pmdb:value>
+        </pmdb:snap>
+      </pmdb:observations>
+    </pmdb:call>
+  </pmdb:observations>
+</pmdb:trace>
