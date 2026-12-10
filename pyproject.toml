@@ -25,7 +25,7 @@ dependencies = [
 
 [project.optional-dependencies]
 observability = ["opentelemetry-sdk", "opentelemetry-exporter-otlp"]
-dev = ["pytest>=7.4", "httpx>=0.27"]  # httpx powers fastapi.testclient (tests/test_http_contract.py)
+dev = ["pytest>=7.4", "httpx>=0.27", "jsonschema>=4.0"]  # httpx powers fastapi.testclient (tests/test_http_contract.py); jsonschema: tests/test_kio1_protocol.py
 
 [tool.setuptools.packages.find]
 where = ["src"]
