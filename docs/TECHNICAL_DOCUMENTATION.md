@@ -1,7 +1,7 @@
 # KIO2 — Technical Documentation
 
 **KIO2 — Bug Locate & Fix: Reverse Execution & Dynamic Slicing**
-Owner: BitNet · AI4SWENG · Status: v1.0.6 (localization + replay + trace alignment,
+Owner: BitNet · AI4SWENG · Status: v1.6.0 (localization + replay + trace alignment,
 reachable over both KIO2's own contract and the KIO1 dispatch protocol)
 
 > **Integrating KIO2 into the platform? Start with**
