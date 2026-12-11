@@ -1,0 +1,295 @@
+<?xml version="1.0" ?>
+<trace schema_version="2.3">
+  <metadata>
+    <python_version>3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]</python_version>
+    <platform>win32</platform>
+    <start_time>2026-11-06T01:24:24.896384+03:00</start_time>
+    <end_time>2026-11-06T01:24:24.902748+03:00</end_time>
+    <schema_version>2.3</schema_version>
+    <statistics>
+      <total_events>17</total_events>
+      <total_duration>0.006364</total_duration>
+      <call_count>1</call_count>
+      <line_count>14</line_count>
+      <return_count>1</return_count>
+      <exception_count>1</exception_count>
+    </statistics>
+    <targets>
+      <target type="function" name="&lt;module&gt;"/>
+    </targets>
+  </metadata>
+  <events>
+    <thread id="41332" name="MainThread">
+      <scope function="&lt;module&gt;" file="program.py" call_line="0" depth="0" start_time="1793917464.899214" end_time="1793917464.902748" duration="0.003534">
+        <event id="2" type="line" timestamp="1793917464.900732">
+          <thread_id>41332</thread_id>
+          <line>1</line>
+          <source><![CDATA[scores = {"ali": [80, 90], "veli": [70], "can": []}]]></source>
+        </event>
+        <event id="3" type="line" timestamp="1793917464.900732">
+          <thread_id>41332</thread_id>
+          <line>2</line>
+          <source>report = {}</source>
+          <delta>
+            <change name="scores" action="added" type="dict">
+              <new>{'ali': [80, 90], 'veli': [70], 'can': []}</new>
+            </change>
+          </delta>
+          <locals>
+            <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+          </locals>
+        </event>
+        <loop line="3" source="for name, values in scores.items():" iterations="2" type="for">
+          <iteration index="0">
+            <event id="5" type="line" timestamp="1793917464.900732">
+              <thread_id>41332</thread_id>
+              <line>4</line>
+              <source>total = sum(values)</source>
+              <delta>
+                <change name="name" action="added" type="str">
+                  <new>'ali'</new>
+                </change>
+                <change name="values" action="added" type="list">
+                  <new>[80, 90]</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="values" type="list">[80, 90]</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{}</var>
+                <var name="name" type="str">'ali'</var>
+                <var name="values" type="list">[80, 90]</var>
+              </locals>
+            </event>
+            <event id="6" type="line" timestamp="1793917464.901748">
+              <thread_id>41332</thread_id>
+              <line>5</line>
+              <source>count = len(values)</source>
+              <delta>
+                <change name="total" action="added" type="int">
+                  <new>170</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="values" type="list">[80, 90]</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{}</var>
+                <var name="name" type="str">'ali'</var>
+                <var name="values" type="list">[80, 90]</var>
+                <var name="total" type="int">170</var>
+              </locals>
+            </event>
+            <event id="7" type="line" timestamp="1793917464.901748">
+              <thread_id>41332</thread_id>
+              <line>6</line>
+              <source>report[name] = total / count</source>
+              <delta>
+                <change name="count" action="added" type="int">
+                  <new>2</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="report" type="dict">{}</read>
+                <read name="name" type="str">'ali'</read>
+                <read name="total" type="int">170</read>
+                <read name="count" type="int">2</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{}</var>
+                <var name="name" type="str">'ali'</var>
+                <var name="values" type="list">[80, 90]</var>
+                <var name="total" type="int">170</var>
+                <var name="count" type="int">2</var>
+              </locals>
+            </event>
+          </iteration>
+          <iteration index="1">
+            <event id="9" type="line" timestamp="1793917464.901748">
+              <thread_id>41332</thread_id>
+              <line>4</line>
+              <source>total = sum(values)</source>
+              <delta>
+                <change name="name" action="changed" type="str">
+                  <old>'ali'</old>
+                  <new>'veli'</new>
+                </change>
+                <change name="values" action="changed" type="list">
+                  <old>[80, 90]</old>
+                  <new>[70]</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="values" type="list">[70]</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{'ali': 85.0}</var>
+                <var name="name" type="str">'veli'</var>
+                <var name="values" type="list">[70]</var>
+                <var name="total" type="int">170</var>
+                <var name="count" type="int">2</var>
+              </locals>
+            </event>
+            <event id="10" type="line" timestamp="1793917464.901748">
+              <thread_id>41332</thread_id>
+              <line>5</line>
+              <source>count = len(values)</source>
+              <delta>
+                <change name="total" action="changed" type="int">
+                  <old>170</old>
+                  <new>70</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="values" type="list">[70]</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{'ali': 85.0}</var>
+                <var name="name" type="str">'veli'</var>
+                <var name="values" type="list">[70]</var>
+                <var name="total" type="int">70</var>
+                <var name="count" type="int">2</var>
+              </locals>
+            </event>
+            <event id="11" type="line" timestamp="1793917464.901748">
+              <thread_id>41332</thread_id>
+              <line>6</line>
+              <source>report[name] = total / count</source>
+              <delta>
+                <change name="count" action="changed" type="int">
+                  <old>2</old>
+                  <new>1</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="report" type="dict">{'ali': 85.0}</read>
+                <read name="name" type="str">'veli'</read>
+                <read name="total" type="int">70</read>
+                <read name="count" type="int">1</read>
+              </reads>
+              <locals>
+                <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+                <var name="report" type="dict">{'ali': 85.0}</var>
+                <var name="name" type="str">'veli'</var>
+                <var name="values" type="list">[70]</var>
+                <var name="total" type="int">70</var>
+                <var name="count" type="int">1</var>
+              </locals>
+            </event>
+          </iteration>
+          <summary>
+            <variable_changes name="name" initial="'ali'" final="'veli'" change_count="2"/>
+            <variable_changes name="values" initial="[80, 90]" final="[70]" change_count="2"/>
+            <variable_changes name="total" initial="170" final="70" change_count="2"/>
+            <variable_changes name="count" initial="2" final="1" change_count="2"/>
+            <variable_changes name="report" initial="{}" final="{'ali': 85.0, 'veli': 70.0}" change_count="2"/>
+          </summary>
+        </loop>
+        <event id="13" type="line" timestamp="1793917464.902748">
+          <thread_id>41332</thread_id>
+          <line>4</line>
+          <source>total = sum(values)</source>
+          <delta>
+            <change name="name" action="changed" type="str">
+              <old>'veli'</old>
+              <new>'can'</new>
+            </change>
+            <change name="values" action="changed" type="list">
+              <old>[70]</old>
+              <new>[]</new>
+            </change>
+          </delta>
+          <reads>
+            <read name="values" type="list">[]</read>
+          </reads>
+          <locals>
+            <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+            <var name="report" type="dict">{'ali': 85.0, 'veli': 70.0}</var>
+            <var name="name" type="str">'can'</var>
+            <var name="values" type="list">[]</var>
+            <var name="total" type="int">70</var>
+            <var name="count" type="int">1</var>
+          </locals>
+        </event>
+        <event id="14" type="line" timestamp="1793917464.902748">
+          <thread_id>41332</thread_id>
+          <line>5</line>
+          <source>count = len(values)</source>
+          <delta>
+            <change name="total" action="changed" type="int">
+              <old>70</old>
+              <new>0</new>
+            </change>
+          </delta>
+          <reads>
+            <read name="values" type="list">[]</read>
+          </reads>
+          <locals>
+            <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+            <var name="report" type="dict">{'ali': 85.0, 'veli': 70.0}</var>
+            <var name="name" type="str">'can'</var>
+            <var name="values" type="list">[]</var>
+            <var name="total" type="int">0</var>
+            <var name="count" type="int">1</var>
+          </locals>
+        </event>
+        <event id="15" type="line" timestamp="1793917464.902748">
+          <thread_id>41332</thread_id>
+          <line>6</line>
+          <source>report[name] = total / count</source>
+          <delta>
+            <change name="count" action="changed" type="int">
+              <old>1</old>
+              <new>0</new>
+            </change>
+          </delta>
+          <reads>
+            <read name="report" type="dict">{'ali': 85.0, 'veli': 70.0}</read>
+            <read name="name" type="str">'can'</read>
+            <read name="total" type="int">0</read>
+            <read name="count" type="int">0</read>
+          </reads>
+          <locals>
+            <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+            <var name="report" type="dict">{'ali': 85.0, 'veli': 70.0}</var>
+            <var name="name" type="str">'can'</var>
+            <var name="values" type="list">[]</var>
+            <var name="total" type="int">0</var>
+            <var name="count" type="int">0</var>
+          </locals>
+        </event>
+        <exception>
+          <type>ZeroDivisionError</type>
+          <value>division by zero</value>
+          <traceback>  File &quot;program.py&quot;, line 6, in &lt;module&gt;
+    report[name] = total / count
+                   ~~~~~~^~~~~~~
+</traceback>
+        </exception>
+      </scope>
+      <event id="17" type="return" timestamp="1793917464.902748" depth="0">
+        <thread_id>41332</thread_id>
+        <file>program.py</file>
+        <function>&lt;module&gt;</function>
+        <line>6</line>
+        <source>report[name] = total / count</source>
+        <caller>&lt;module&gt;</caller>
+        <locals>
+          <var name="scores" type="dict">{'ali': [80, 90], 'veli': [70], 'can': []}</var>
+          <var name="report" type="dict">{'ali': 85.0, 'veli': 70.0}</var>
+          <var name="name" type="str">'can'</var>
+          <var name="values" type="list">[]</var>
+          <var name="total" type="int">0</var>
+          <var name="count" type="int">0</var>
+        </locals>
+        <return_value name="return" type="NoneType">None</return_value>
+      </event>
+    </thread>
+  </events>
+</trace>

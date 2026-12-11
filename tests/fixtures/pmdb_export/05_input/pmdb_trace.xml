@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmdb:trace xmlns:pmdb="https://hevs.ch/pmdb" id="E99F1C40-06A6-4D93-914F-6D90E3437875">
+  <pmdb:observations>
+    <pmdb:call location="&lt;root&gt;:0">
+      <pmdb:function>root</pmdb:function>
+      <pmdb:arguments/>
+      <pmdb:observations>
+        <pmdb:call location="program.py:17">
+          <pmdb:function>main</pmdb:function>
+          <pmdb:arguments/>
+          <pmdb:observations>
+            <pmdb:call location="program.py:12">
+              <pmdb:function>read_numbers</pmdb:function>
+              <pmdb:arguments/>
+            </pmdb:call>
+            <pmdb:snap location="program.py:4" label="read_numbers.$exception">
+              <pmdb:value>
+                <pmdb:table>
+                  <pmdb:value label="message">
+                    <pmdb:string>invalid literal for int() with base 10: 'x'</pmdb:string>
+                  </pmdb:value>
+                  <pmdb:value label="type">
+                    <pmdb:string>ValueError</pmdb:string>
+                  </pmdb:value>
+                </pmdb:table>
+              </pmdb:value>
+            </pmdb:snap>
+          </pmdb:observations>
+        </pmdb:call>
+        <pmdb:snap location="program.py:12" label="main.$exception">
+          <pmdb:value>
+            <pmdb:table>
+              <pmdb:value label="message">
+                <pmdb:string>invalid literal for int() with base 10: 'x'</pmdb:string>
+              </pmdb:value>
+              <pmdb:value label="type">
+                <pmdb:string>ValueError</pmdb:string>
+              </pmdb:value>
+            </pmdb:table>
+          </pmdb:value>
+        </pmdb:snap>
+      </pmdb:observations>
+    </pmdb:call>
+  </pmdb:observations>
+</pmdb:trace>

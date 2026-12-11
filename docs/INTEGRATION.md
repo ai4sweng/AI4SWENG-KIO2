@@ -35,12 +35,14 @@ run all agree), `KIO_HOST`, `KIO2_TRACE_BUDGET` (default `45` s), `KIO2_TRACE_DI
 > **Not yet verified:** the Docker image has never been built end to end (no
 > Docker daemon available during development). Build it once before relying on
 > it. The `Dockerfile` installs FocusTracer from
-> `git+https://github.com/BitnetTR/focustracer.git@master`.
+> `git+https://github.com/BitnetTR/focustracer.git@v1.10.0`.
 
 ### Dependency
 
-KIO2 consumes **FocusTracer ≥ 1.9** as a library — an independent repository, not
-vendored here. An older engine fails at import time; the dependency is pinned.
+KIO2 consumes FocusTracer as a library — an independent repository, not
+vendored here. The dependency is pinned to the release tag **v1.10.0**
+(`pyproject.toml`). KIO2 needs the 1.9 APIs or later; an older engine fails at
+import time.
 
 ---
 

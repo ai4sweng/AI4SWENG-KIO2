@@ -1,0 +1,15 @@
+* call root()
+└─* call main() raised {message: unsupported operand type(s) for -: 'int' and 'NoneType', type: TypeError}
+  ├─* call order_total(ayse, [[100, 2]]) -> 160.0
+  │ ├─* call load_customers() -> {ayse: gold, mehmet: silver, zeynep: bronze}
+  │ ├─* call discount_rate(gold) -> 0.2
+  │ └─* call line_total(100, 2) -> 200
+  ├─* call order_total(mehmet, [[50, 1], [20, 3]]) -> 99.0
+  │ ├─* call load_customers() -> {ayse: gold, mehmet: silver, zeynep: bronze}
+  │ ├─* call discount_rate(silver) -> 0.1
+  │ ├─* call line_total(50, 1) -> 50
+  │ └─* call line_total(20, 3) -> 60
+  └─* call order_total(zeynep, [[30, 4]]) raised {message: unsupported operand type(s) for -: 'int' and 'NoneType', type: TypeError}
+    ├─* call load_customers() -> {ayse: gold, mehmet: silver, zeynep: bronze}
+    ├─* call discount_rate(bronze) -> none
+    └─* call line_total(30, 4) -> 120

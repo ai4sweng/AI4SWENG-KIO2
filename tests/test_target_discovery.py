@@ -151,9 +151,26 @@ def test_explicit_functions_still_win(project):
     assert {s.function for s in result.suspect_lines} == {"discounted"}
 
 
-def test_a_project_with_no_functions_fails_with_a_clear_message(tmp_path):
-    (tmp_path / "main.py").write_text("print('nothing to trace')\n", encoding="utf-8")
-    with pytest.raises(RunnerError, match="no functions found"):
+FLAT = """prices = [3, 8]
+in_stock = [p for p in prices if p > 10]
+total = sum(in_stock)
+average = total / len(in_stock)
+"""
+
+
+def test_a_script_without_functions_is_traced_at_top_level(tmp_path):
+    """A pasted script often has no `def` at all; its top-level code is the program."""
+    (tmp_path / "main.py").write_text(FLAT, encoding="utf-8")
+    result = localize(Kio2Input(target_script="main.py", working_directory=str(tmp_path)))
+    assert result.status == "DONE", result.error
+    assert result.suspect_lines[0].line == 4
+    assert {2, 3} <= {s.line for s in result.suspect_lines}
+
+
+def test_invalid_python_is_reported_as_a_syntax_error(tmp_path):
+    """Not as "no functions found": discovery skips files it cannot parse."""
+    (tmp_path / "main.py").write_text("def f():\n    return 1)\n", encoding="utf-8")
+    with pytest.raises(RunnerError, match=r"not valid Python: .*\(line 2\)"):
         run_trace("main.py", working_directory=str(tmp_path))
 
 

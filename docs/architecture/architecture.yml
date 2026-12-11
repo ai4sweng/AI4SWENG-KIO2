@@ -7,7 +7,7 @@ kio: kio2
 title: "Bug Locate & Fix: Reverse Execution & Dynamic Slicing"
 owner: BITNET
 contributors: [HESSO]
-version: 1.0.6                  # matches pyproject / kio2.__version__
+version: 1.6.0                  # matches pyproject / kio2.__version__
 language: python
 python_requires: ">=3.10"
 
@@ -36,7 +36,7 @@ engine:
   name: focustracer
   relationship: library-dependency      # independent repository, NOT vendored
   repository: https://github.com/BitnetTR/focustracer
-  branch: master
+  pinned_tag: v1.10.0                   # pyproject.toml pins this release
   min_version: "1.9"
   why_pinned: >-
     KIO2 imports core.slicer / core.reverse / core.explain (1.5-1.6),

@@ -1,0 +1,187 @@
+<?xml version="1.0" ?>
+<trace schema_version="2.3">
+  <metadata>
+    <python_version>3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]</python_version>
+    <platform>win32</platform>
+    <start_time>2026-11-06T01:24:34.999271+03:00</start_time>
+    <end_time>2026-11-06T01:24:35.004835+03:00</end_time>
+    <schema_version>2.3</schema_version>
+    <statistics>
+      <total_events>16</total_events>
+      <total_duration>0.005565</total_duration>
+      <call_count>3</call_count>
+      <line_count>7</line_count>
+      <return_count>3</return_count>
+      <exception_count>3</exception_count>
+    </statistics>
+    <targets>
+      <target type="function" name="average"/>
+      <target type="function" name="main"/>
+      <target type="function" name="read_numbers"/>
+    </targets>
+  </metadata>
+  <events>
+    <thread id="5720" name="MainThread">
+      <scope function="main" file="program.py" call_line="11" depth="0" start_time="1793917475.002323" end_time="1793917475.004836" duration="0.002513">
+        <event id="2" type="line" timestamp="1793917475.002323">
+          <thread_id>5720</thread_id>
+          <line>12</line>
+          <source>nums = read_numbers()</source>
+        </event>
+        <scope function="read_numbers" file="program.py" call_line="1" depth="1" start_time="1793917475.002323" end_time="1793917475.003830" duration="0.001507">
+          <event id="4" type="line" timestamp="1793917475.002323">
+            <thread_id>5720</thread_id>
+            <line>2</line>
+            <source>n = int(input())</source>
+          </event>
+          <event id="5" type="line" timestamp="1793917475.002323">
+            <thread_id>5720</thread_id>
+            <line>3</line>
+            <source>parts = input().split()</source>
+            <delta>
+              <change name="n" action="added" type="int">
+                <new>4</new>
+              </change>
+            </delta>
+            <locals>
+              <var name="n" type="int">4</var>
+            </locals>
+          </event>
+          <event id="6" type="line" timestamp="1793917475.002323">
+            <thread_id>5720</thread_id>
+            <line>4</line>
+            <source>return [int(p) for p in parts[:n]]</source>
+            <delta>
+              <change name="parts" action="added" type="list">
+                <new>['10', '20', 'x', '40']</new>
+              </change>
+            </delta>
+            <reads>
+              <read name="parts" type="list">['10', '20', 'x', '40']</read>
+              <read name="n" type="int">4</read>
+            </reads>
+            <locals>
+              <var name="n" type="int">4</var>
+              <var name="parts" type="list">['10', '20', 'x', '40']</var>
+            </locals>
+          </event>
+          <scope function="&lt;listcomp&gt;" file="program.py" call_line="4" depth="2" start_time="1793917475.002323" end_time="1793917475.003830" duration="0.001507">
+            <arguments>
+              <arg name=".0" type="list_iterator">&lt;list_iterator object at 0x0000023898F64C10&gt;</arg>
+            </arguments>
+            <event id="8" type="line" timestamp="1793917475.002323">
+              <thread_id>5720</thread_id>
+              <line>4</line>
+              <source>return [int(p) for p in parts[:n]]</source>
+              <delta>
+                <change name=".0" action="added" type="list_iterator">
+                  <new><![CDATA[<list_iterator object at 0x0000023898F64C10>]]></new>
+                </change>
+              </delta>
+              <locals>
+                <var name=".0" type="list_iterator">&lt;list_iterator object at 0x0000023898F64C10&gt;</var>
+              </locals>
+            </event>
+            <event id="9" type="line" timestamp="1793917475.003830">
+              <thread_id>5720</thread_id>
+              <line>4</line>
+              <source>return [int(p) for p in parts[:n]]</source>
+              <delta>
+                <change name="p" action="added" type="str">
+                  <new>'10'</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="p" type="str">'10'</read>
+              </reads>
+              <locals>
+                <var name=".0" type="list_iterator">&lt;list_iterator object at 0x0000023898F64C10&gt;</var>
+                <var name="p" type="str">'10'</var>
+              </locals>
+            </event>
+            <event id="10" type="line" timestamp="1793917475.003830">
+              <thread_id>5720</thread_id>
+              <line>4</line>
+              <source>return [int(p) for p in parts[:n]]</source>
+              <delta>
+                <change name="p" action="changed" type="str">
+                  <old>'10'</old>
+                  <new>'20'</new>
+                </change>
+              </delta>
+              <reads>
+                <read name="p" type="str">'20'</read>
+              </reads>
+              <locals>
+                <var name=".0" type="list_iterator">&lt;list_iterator object at 0x0000023898F64C10&gt;</var>
+                <var name="p" type="str">'20'</var>
+              </locals>
+            </event>
+            <exception>
+              <type>ValueError</type>
+              <value>invalid literal for int() with base 10: 'x'</value>
+              <traceback>  File &quot;program.py&quot;, line 4, in &lt;listcomp&gt;
+    return [int(p) for p in parts[:n]]
+            ^^^^^^
+</traceback>
+            </exception>
+          </scope>
+          <event id="12" type="return" timestamp="1793917475.003830">
+            <thread_id>5720</thread_id>
+            <line>4</line>
+            <source>return [int(p) for p in parts[:n]]</source>
+            <locals>
+              <var name=".0" type="list_iterator">&lt;list_iterator object at 0x0000023898F64C10&gt;</var>
+              <var name="p" type="str">'x'</var>
+            </locals>
+            <return_value name="return" type="NoneType">None</return_value>
+          </event>
+          <exception>
+            <type>ValueError</type>
+            <value>invalid literal for int() with base 10: 'x'</value>
+            <traceback>  File &quot;program.py&quot;, line 4, in read_numbers
+    return [int(p) for p in parts[:n]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;program.py&quot;, line 4, in &lt;listcomp&gt;
+    return [int(p) for p in parts[:n]]
+            ^^^^^^
+</traceback>
+          </exception>
+        </scope>
+        <event id="14" type="return" timestamp="1793917475.003830">
+          <thread_id>5720</thread_id>
+          <line>4</line>
+          <source>return [int(p) for p in parts[:n]]</source>
+          <locals>
+            <var name="n" type="int">4</var>
+            <var name="parts" type="list">['10', '20', 'x', '40']</var>
+          </locals>
+          <return_value name="return" type="NoneType">None</return_value>
+        </event>
+        <exception>
+          <type>ValueError</type>
+          <value>invalid literal for int() with base 10: 'x'</value>
+          <traceback>  File &quot;program.py&quot;, line 12, in main
+    nums = read_numbers()
+           ^^^^^^^^^^^^^^
+  File &quot;program.py&quot;, line 4, in read_numbers
+    return [int(p) for p in parts[:n]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;program.py&quot;, line 4, in &lt;listcomp&gt;
+    return [int(p) for p in parts[:n]]
+            ^^^^^^
+</traceback>
+        </exception>
+      </scope>
+      <event id="16" type="return" timestamp="1793917475.004836" depth="0">
+        <thread_id>5720</thread_id>
+        <file>program.py</file>
+        <function>main</function>
+        <line>12</line>
+        <source>nums = read_numbers()</source>
+        <caller>main</caller>
+        <return_value name="return" type="NoneType">None</return_value>
+      </event>
+    </thread>
+  </events>
+</trace>

@@ -5,7 +5,8 @@ data, so the files must stay as written (they are excluded from linting).
 [`focustracer_test_scenarios.pdf`](focustracer_test_scenarios.pdf) describes
 every scenario and its expected behaviour.
 
-They are not part of the pytest suite. Use them to try KIO2 by hand.
+Use them to try KIO2 by hand. `tests/test_scenarios_outcomes.py` also runs
+every program through KIO2 and checks the outcome given below.
 
 ## Two kinds of bug
 
@@ -18,13 +19,15 @@ normally with a wrong result gives it nothing to start from, so it reports
 | 02 `KeyError` | 01, 03, 04 |
 | 05 `RuntimeError` | 08, 09 |
 | 06 `AttributeError` | 12, 13, 14 |
+| 07 `RecursionError` | |
 | 10 `IndexError` | |
 | 11 `UnboundLocalError` | |
 | 15 `RuntimeError` | |
 
-07 (`RecursionError`) is a special case: the recursion is deep enough to stop
-the recording before the error is written, so KIO2 answers `inconclusive` and
-asks for human review instead of localising it.
+07 recurses until Python's recursion limit. FocusTracer stops recording
+deeper calls at its depth limit and closes the recorded frames with the
+`RecursionError`, so KIO2 localises it at the recursive call (line 6 of
+`recursive_factorial`).
 
 `01_fixed_siparis_toplami_hesaplama.py` is a corrected version of 01, useful as
 a passing run to compare with.

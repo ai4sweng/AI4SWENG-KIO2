@@ -1,0 +1,6 @@
+* call root()
+└─* call main() raised {message: could not convert string to float: '3.000.00', type: ValueError}
+  └─* call total([12,50, 7,25, 3.000,00]) raised {message: could not convert string to float: '3.000.00', type: ValueError}
+    ├─* call parse_price(12,50) -> 12.5
+    ├─* call parse_price(7,25) -> 7.25
+    └─* call parse_price(3.000,00) raised {message: could not convert string to float: '3.000.00', type: ValueError}

@@ -105,3 +105,20 @@ def test_a_failure_missing_from_the_trace_is_not_reported_clean(tmp_path):
     result = localize(Kio2Input(target_script="deep.py", working_directory=str(tmp_path)))
     assert result.status != "DONE" or result.suspect_lines
     assert "No runtime defect" not in result.message
+
+
+def test_a_non_zero_exit_without_a_recorded_exception_is_inconclusive(tmp_path):
+    """The program fails (non-zero exit) but no exception is in the trace: KIO2
+    asks for review rather than reporting a clean run. With FocusTracer closing
+    the frames a RecursionError leaves open, deep recursion no longer reaches this
+    branch (see the test above), so a `sys.exit(3)` exercises it."""
+    from kio2.contract import Kio2Input
+    from kio2.localizer import localize
+
+    (tmp_path / "quit.py").write_text(
+        "import sys\n\n\ndef check(n):\n    return n > 3\n\n\nif not check(2):\n    sys.exit(3)\n",
+        encoding="utf-8")
+    result = localize(Kio2Input(target_script="quit.py", working_directory=str(tmp_path)))
+    assert result.status == "REVIEW_REQUIRED"
+    assert not result.suspect_lines
+    assert "not recorded in the trace" in result.message

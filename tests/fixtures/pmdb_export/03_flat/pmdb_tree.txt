@@ -1,0 +1,2 @@
+* call root()
+└─* call __script__() raised {message: division by zero, type: ZeroDivisionError}

@@ -1,0 +1,3 @@
+* call root()
+└─* call main() raised {message: invalid literal for int() with base 10: 'x', type: ValueError}
+  └─* call read_numbers() raised {message: invalid literal for int() with base 10: 'x', type: ValueError}

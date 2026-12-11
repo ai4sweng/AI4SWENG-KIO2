@@ -1,0 +1,8 @@
+* call root()
+└─* call main() -> none
+  └─* call invoice_total([[100, 2], [50, 1]]) -> 360.0
+    ├─* call line_amount(100, 2) -> 240.0
+    │ └─* call add_vat(200) -> 240.0
+    ├─* call line_amount(50, 1) -> 60.0
+    │ └─* call add_vat(50) -> 60.0
+    └─* call add_vat(300.0) -> 360.0

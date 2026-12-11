@@ -1,0 +1,7 @@
+* call root()
+└─* call main() raised {message: ayse went negative: -150, type: AssertionError}
+  ├─* call Account.__init__(<object>, ayse, 50) -> none
+  ├─* call Account.__init__(<object>, mehmet, 500) -> none
+  ├─* call transfer(<object>, <object>, 100) -> none
+  └─* call transfer(<object>, <object>, 200) raised {message: ayse went negative: -150, type: AssertionError}
+    └─* call Account.withdraw(<object>, 200) raised {message: ayse went negative: -150, type: AssertionError}

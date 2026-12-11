@@ -1,0 +1,7 @@
+* call root()
+└─* call main() -> none
+  └─* call basket_total([10, 5, 2.5, 1]) -> 1600
+    ├─* call to_cents(10) -> 1000
+    ├─* call to_cents(5) -> 500
+    ├─* call to_cents(2.5) -> 0
+    └─* call to_cents(1) -> 100

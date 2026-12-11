@@ -1,7 +1,7 @@
 # KIO2 — Technical Documentation
 
 **KIO2 — Bug Locate & Fix: Reverse Execution & Dynamic Slicing**
-Owner: BitNet · AI4SWENG · Status: v1.0.6 (localization + replay + trace alignment,
+Owner: BitNet · AI4SWENG · Status: v1.6.0 (localization + replay + trace alignment,
 reachable over both KIO2's own contract and the KIO1 dispatch protocol)
 
 > **Integrating KIO2 into the platform? Start with**
@@ -80,6 +80,7 @@ right reads the recorded trace: `localizer.py` slices it (FR-KIO2-05),
 | `localizer.py` | **core**: trace → slice → ranked suspects + crash state + handoff | 05 | yes (only depends on FocusTracer) |
 | `replayer.py` | **core**: post-mortem navigation over a recorded trace | 02 | yes |
 | `comparator.py` | **core**: align traces / curate a trace set | 03 | yes |
+| `pmdb_export.py` | export a trace to pmdb's XML trace format (HES-SO) — library + CLI | — | yes (stdlib only) |
 | `observability.py` | optional OpenTelemetry spans/metrics (no-op if OTel absent) | — | yes |
 | `kio1_protocol.py` | KIO1 dispatch-protocol adapter (envelope translation, capability mapping, `trace_ref`) | — | adapter |
 | `service.py` | KIO handler + `make_app` (platform shell **or** standalone FastAPI) | — | adapter |
@@ -93,6 +94,29 @@ identically as a library call, a standalone API, or a platform KIO shell.
 `replayer` and `comparator` are strictly **read-only over an existing trace** —
 they never re-run the program. Only `runner` executes anything, and only to
 capture the initial recording.
+
+#### pmdb export (`pmdb_export.py`)
+
+Converts a FocusTracer `trace.xml` (TraceSchema 2.3) into a pmdb XML trace, the
+format of pmdb PR #7 (branch `ci`, commit 0b8b71c, `Documentation/trace.xsd`), so
+that HES-SO's pmdb can read KIO2's recordings. FocusTracer stays the single
+recorder; the converter lives here. No API endpoint — library call or command line:
+
+```bash
+python -m kio2.pmdb_export trace.xml -o trace.pmdb.xml   # [--vars] [--source-dir DIR]
+```
+
+```python
+from kio2.pmdb_export import export_pmdb
+xml = export_pmdb("trace.xml", "trace.pmdb.xml")
+```
+
+Calls, arguments and outcomes (`$result` / `$exception` snaps) are exported;
+`--vars` adds each variable change as a labelled snap. A flat script's
+`<module>` becomes `__script__`, default object reprs become `pmdb:object`
+(`<object>`), and methods get their qualified name (`Account.__init__`) — exactly
+from the source when it is readable, otherwise from the type of `self` (a
+heuristic; limits in the module docstring). Tests: `tests/test_pmdb_export.py`.
 
 ---
 
@@ -469,16 +493,18 @@ listed here so the requirement text and the delivery do not silently diverge.
 ## 9. Testing & CI
 
 ```bash
-pip install -e path/to/focustracer      # engine (needs >= 1.9 — see below)
-pip install -e ".[dev]"                 # KIO2 service + pytest
+pip install -e ".[dev]"                 # KIO2 service + pytest (installs FocusTracer v1.10.0)
+pip install -e path/to/focustracer      # optional: a local engine checkout, installed after KIO2
 ruff check .                            # lint (FR-KIO2-01 tooling)
 pytest -q                               # tests/
 ```
 
 > **Engine version matters.** KIO2 imports `focustracer.core.{slicer,reverse,explain}`
 > (FocusTracer 1.5–1.6), `core.replay` / `core.align` (1.8), and `align.TraceSet` +
-> `AlignedPair.seek/step/state_delta` (1.9). An older engine fails at import, so the
-> dependency is pinned `focustracer>=1.9`.
+> `AlignedPair.seek/step/state_delta` (1.9). An older engine fails at import. The
+> dependency is pinned to the release tag `v1.10.0` in `pyproject.toml`
+> (`git+https://github.com/BitnetTR/focustracer.git@v1.10.0`); a new engine
+> release is taken by moving the pin to its tag.
 
 | Test file | Covers |
 |---|---|
@@ -502,7 +528,7 @@ annotations, `TraceSet` matrix/medoid/outlier, address-insensitive value deltas)
 
 **CI** — [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `ruff check`
 and `pytest` on every push and PR (Python 3.11 + 3.12), installing FocusTracer
-from `git+https://github.com/BitnetTR/focustracer.git@master` first. This closes
+from `git+https://github.com/BitnetTR/focustracer.git@v1.10.0` first. This closes
 the FR-KIO2-01 clause *"provide minimal tooling to build and run locally **and in CI**"*.
 
 ---
