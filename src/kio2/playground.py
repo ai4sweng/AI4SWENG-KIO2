@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import tempfile
 import uuid
 from pathlib import Path
@@ -65,6 +66,20 @@ def snippet_root() -> Path:
     return Path(tempfile.gettempdir()).resolve() / "kio2_playground"
 
 
+def example_copies() -> Path:
+    """Copy the bundled examples next to the snippets and return that folder.
+
+    When KIO2 is pip-installed the examples sit under Python's ``Lib`` folder
+    (``site-packages``), and FocusTracer skips every file there as standard
+    library, so a job run on them records nothing. Copies outside it are traced.
+    """
+    folder = snippet_root() / "examples"
+    folder.mkdir(parents=True, exist_ok=True)
+    for ex in EXAMPLES:
+        shutil.copyfile(EXAMPLES_DIR / ex["name"], folder / ex["name"])
+    return folder
+
+
 def save_snippet(code: str, filename: str = "main.py") -> dict[str, Any]:
     """Write ``code`` to a fresh folder; return the job ``data`` references for it."""
     if not _FILENAME.match(filename):
@@ -95,6 +110,7 @@ def register(app: FastAPI) -> None:
     @app.get("/playground/examples", tags=["Playground"], summary="Bundled example programs")
     async def playground_examples() -> dict[str, Any]:
         """The examples with their source and the references a job request needs."""
+        folder = example_copies()
         return {
             "snippets_enabled": snippets_enabled(),
             "examples": [
@@ -102,8 +118,8 @@ def register(app: FastAPI) -> None:
                     **ex,
                     "code": (EXAMPLES_DIR / ex["name"]).read_text(encoding="utf-8"),
                     "data": {
-                        "repository": {"uri": EXAMPLES_DIR.as_uri()},
-                        "entry_point": {"uri": (EXAMPLES_DIR / ex["name"]).as_uri()},
+                        "repository": {"uri": folder.as_uri()},
+                        "entry_point": {"uri": (folder / ex["name"]).as_uri()},
                     },
                 }
                 for ex in EXAMPLES
